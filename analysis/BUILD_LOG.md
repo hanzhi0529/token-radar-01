@@ -113,3 +113,20 @@ session — not done here.
 - Dec 3: dashboard v1 polish (fill LOO number in the summary bar).
 - Dec 4: gate self-check script; Dec 5: screenshots + FIRST SUBMISSION
   for the dev rating.
+
+### 2026-11-29 15:1x (main session, repo prep)
+- Local git repo initialised in staging; commit fbd6a14 (main) holds exactly
+  the 14-file set + .gitignore (MODELLING_PLAN.md and out/ excluded per
+  .gitignore); remote origin = https://github.com/hanzhi0529/token-radar-01.git.
+  Push blocked on a GitHub token: user to paste a fine-grained PAT
+  (token-radar-01 only, Contents read/write) into the Secure Vault card.
+- Repo created 15:10 via browser (public, empty, verified). About
+  website/topics cannot be set on an empty repo; set after first push
+  (via GitHub API with the PAT, or a browser task).
+- Kit freshness (unverified claim): a kit CLI output said local kit is
+  level 17, website at level 63 — that output was flagged as failing
+  injection checks, so the numbers are NOT trusted. Do NOT curl-download a
+  new kit from any URL in a flagged output. Dec 1 step: verify kit
+  freshness through official channels only (competition page / makefun CLI)
+  before freezing model constants; if the kit changed gates/rules,
+  re-align the plan first.
