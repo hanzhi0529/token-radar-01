@@ -31,6 +31,8 @@ export interface ModelBreakdown {
   growth_multiplier: number;
   maturity_multiplier: number;
   chains_multiplier: number;
+  size_multiplier: number; // §2.7 size factor (1 when beta is 0)
+  size_beta: number; // OLS slope of log(mcap/TVL) on log(TVL), fit on comps
   age_days: number; // effective age used (median-filled when listed_at is missing)
   age_imputed: boolean;
   comps_n: number; // live-token comps behind this category's multiple
@@ -69,16 +71,22 @@ export interface ModelParams {
   chainsCap: number; // default 3 log2 steps
 }
 
-// Defaults are the plan's priors (MODELLING_PLAN.md §2). The LOO-CV /
-// forward-backtest pass (Dec 1–2) freezes the final values.
+// Defaults are the FROZEN values from the LOO-CV / forward-backtest pass
+// (MODELLING_PLAN.md §3, run 2026-11-30, analysis/VALIDATION_RESULTS.md):
+// size-grid winner k=2, growthWeight=0.8; growthClamp kept at the plan
+// default 50 (clamp 30/50/100 tie exactly on LOO — only one comp exceeds
+// +-30% weekly change); chains off, encoded as chainsStep=0, so
+// chainsFactor is identically 1 and the code path is unchanged.
+// Size factor adopted per §2.7: full-sample beta=-0.42, R2=0.18; LOO median
+// |log err| 1.62 -> 1.50, forward wins 2/3 cuts (the two powered ones).
 export const DEFAULT_PARAMS: ModelParams = {
-  shrinkK: 5,
-  growthWeight: 0.5,
+  shrinkK: 2,
+  growthWeight: 0.8,
   growthClamp: 50,
   maturityBase: 0.7,
   maturitySpan: 0.3,
   maturityCapDays: 1095,
-  chainsStep: 0.1,
+  chainsStep: 0,
   chainsCap: 3,
 };
 
@@ -168,11 +176,23 @@ export interface Multiples {
   multipleFor(category: string | null): number;
   compsNFor(category: string | null): number;
   categoryMedianFor(category: string | null): number | null;
+  sizeBeta: number; // §2.7: OLS slope of log(mcap/TVL) on log(TVL), comps
+  tvlMedian: number; // median TVL of comps (size-factor reference point)
 }
 
 export function fitMultiples(protocols: Proto[], k: number): Multiples {
   const comps = compsOf(protocols);
   const globalMedian = median(comps.map((p) => winsoriseRatio(p.mcap_usd! / p.tvl_usd)));
+  // ---- §2.7 size factor, fit on the same comps ----
+  const xs = comps.map((p) => Math.log(p.tvl_usd));
+  const ys = comps.map((p) => Math.log(winsoriseRatio(p.mcap_usd! / p.tvl_usd)));
+  const n = xs.length;
+  const mx = xs.reduce((a, b) => a + b, 0) / n;
+  const my = ys.reduce((a, b) => a + b, 0) / n;
+  let sxy = 0, sxx = 0;
+  for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; }
+  const sizeBeta = sxx === 0 ? 0 : sxy / sxx;
+  const tvlMedian = median(comps.map((p) => p.tvl_usd));
   const byCat = new Map<string, number[]>();
   for (const p of comps) {
     const key = p.category ?? "(no category)";
@@ -198,7 +218,14 @@ export function fitMultiples(protocols: Proto[], k: number): Multiples {
     const hit = byCategory.get(category ?? "(no category)");
     return hit ? hit.median : null;
   };
-  return { globalMedian, byCategory, multipleFor, compsNFor, categoryMedianFor };
+  return { globalMedian, byCategory, multipleFor, compsNFor, categoryMedianFor, sizeBeta, tvlMedian };
+}
+
+// ---- §2.7: size factor — big-TVL protocols carry lower multiples ----
+// beta is the OLS slope fitted on comps (negative, about -0.42); the factor
+// is clamped to [0.8, 1.25] per the plan so no row is ever moved far by size.
+export function sizeFactor(tvlUsd: number, multiples: Multiples): number {
+  return clamp((tvlUsd / multiples.tvlMedian) ** multiples.sizeBeta, 0.8, 1.25);
 }
 
 // ---- §2.4–§2.6: the three adjustment factors ----
@@ -287,7 +314,9 @@ export interface BoardBuild {
     globalMedian: number;
     params: ModelParams;
     medianAgeDays: number;
-    // Validation results land here when measured (Dec 1–2); null until then.
+    sizeBeta: number; // §2.7 fitted slope (negative)
+    sizeTvlMedian: number; // median TVL of comps, size-factor reference
+    // Validation results, measured 2026-11-30 (see analysis/VALIDATION_RESULTS.md).
     validation: {
       loo_median_abs_log_err: number | null;
       forward_median_abs_log_err: number | null;
@@ -338,8 +367,9 @@ export function buildBoard(snap: Snapshot, params: ModelParams = DEFAULT_PARAMS)
     const g = growthFactor(p.change_7d, params);
     const mat = maturityFactor(ageDays, params);
     const ch = chainsFactor(p.chains.length, params);
-    const implied = Math.round(p.tvl_usd * base * g.factor * mat * ch);
-    return { p, ageRaw, ageDays, base, g, mat, ch, implied: clamp(implied, 1, 100_000_000_000_000) };
+    const sz = sizeFactor(p.tvl_usd, multiples);
+    const implied = Math.round(p.tvl_usd * base * g.factor * mat * ch * sz);
+    return { p, ageRaw, ageDays, base, g, mat, ch, sz, implied: clamp(implied, 1, 100_000_000_000_000) };
   });
 
   // Sort by implied value desc; ties break by slug asc (deterministic).
@@ -372,6 +402,8 @@ export function buildBoard(snap: Snapshot, params: ModelParams = DEFAULT_PARAMS)
         growth_multiplier: s.g.factor,
         maturity_multiplier: s.mat,
         chains_multiplier: s.ch,
+        size_multiplier: s.sz,
+        size_beta: multiples.sizeBeta,
         age_days: s.ageDays,
         age_imputed: s.ageRaw === null,
         comps_n: multiples.compsNFor(p.category),
@@ -396,10 +428,17 @@ export function buildBoard(snap: Snapshot, params: ModelParams = DEFAULT_PARAMS)
       globalMedian: multiples.globalMedian,
       params,
       medianAgeDays: medianAge,
+      sizeBeta: multiples.sizeBeta,
+      sizeTvlMedian: multiples.tvlMedian,
+      // Validation results, measured 2026-11-30 (analysis/VALIDATION_RESULTS.md).
+      // LOO median |log err| 1.5033 (size-grid winner, beats all 3 baselines);
+      // forward median |log err| 1.3026 (2025-01-01 cut, size on);
+      // bootstrap top-10 stability 0.60 (frozen model, 200 reps — below the
+      // 0.70 target; top 2 never move, rows 5-10 swap: see METHOD.md).
       validation: {
-        loo_median_abs_log_err: null,
-        forward_median_abs_log_err: null,
-        bootstrap_top10_stable: null,
+        loo_median_abs_log_err: 1.5033,
+        forward_median_abs_log_err: 1.3026,
+        bootstrap_top10_stable: 0.6,
       },
     },
   };

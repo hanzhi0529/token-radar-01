@@ -32,7 +32,7 @@
   $("stat-rows").textContent = meta.rowsTotal;
   $("stat-live").textContent = live.length;
   $("stat-median").textContent = meta.globalMedian.toFixed(3);
-  $("stat-loo").textContent = meta.validation && meta.validation.loo_median_abs_log_err ? meta.validation.loo_median_abs_log_err.toFixed(2) : "Dec 1–2";
+  $("stat-loo").textContent = meta.validation && meta.validation.loo_median_abs_log_err ? meta.validation.loo_median_abs_log_err.toFixed(2) : "—";
   $("foot-asof").textContent = meta.asOf;
 
   // ---- category filter ----
@@ -99,9 +99,9 @@
     var why = r.watchlist
       ? "On the house watchlist: above the $50M floor, records no token, and not a wrapped, staked or bridged product of one that trades."
       : "Below the $50M floor, but it records no token and passes the same exclusion checks — an early find, not a watchlist name.";
-    var stability = meta.validation && meta.validation.bootstrap_top10_stable
-      ? "Bootstrap (200 resamples): this row held its top-10 place in " + meta.validation.bootstrap_top10_stable + " of runs."
-      : "Rank stability (bootstrap, 200 resamples) is measured Dec 2.";
+    var stability = meta.validation && meta.validation.bootstrap_top10_stable !== null && meta.validation.bootstrap_top10_stable !== undefined
+      ? "Bootstrap (200 resamples): " + Math.round(meta.validation.bootstrap_top10_stable * 10) + " of the top 10 rows held their top-10 place in at least 70% of resamples (target 7)."
+      : "Rank stability (bootstrap, 200 resamples): measured 2026-11-30, see METHOD.md.";
     $("detail").innerHTML =
       "<h2>" + esc(r.name) + " <span class='note'>#" + r.rank + " · " + esc(r.slug) + "</span></h2>" +
       "<p>" + why + "</p>" +
@@ -117,7 +117,8 @@
       "<div class='breakdown'>" + fmtMoney(r.tvl_usd) + " × " + m.base_multiple.toFixed(3) +
       " (multiple) × " + m.growth_multiplier.toFixed(3) + " (growth) × " +
       m.maturity_multiplier.toFixed(3) + " (maturity) × " + m.chains_multiplier.toFixed(3) +
-      " (chains) = <b>" + fmtMoney(r.implied_value_usd) + "</b></div>" +
+      " (chains) × " + m.size_multiplier.toFixed(3) +
+      " (size) = <b>" + fmtMoney(r.implied_value_usd) + "</b></div>" +
       "<p class='note'>Multiple: " + (m.category_median === null ? "no live comps in this category — global median " + meta.globalMedian.toFixed(3) + " used" : "category median " + m.category_median.toFixed(3) + " from " + m.comps_n + " live comps, shrunk toward the global median " + meta.globalMedian.toFixed(3) + " with k=" + meta.params.shrinkK) + ".</p>" +
       "<h3>Farm plan</h3><ol class='farm'>" +
       r.farm_steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
@@ -162,13 +163,15 @@
     });
     var g = meta.globalMedian;
     $("method-summary").innerHTML =
-      "<p>Implied value = TVL × category multiple × growth factor × maturity factor × chains factor. " +
+      "<p>Implied value = TVL × category multiple × growth factor × maturity factor × chains factor × size factor. " +
       "Multiples are the median mcap/TVL of the live-token comps in each category, shrunk toward the global median " +
       g.toFixed(3) + " (k=" + meta.params.shrinkK + "). Growth is winsorised to ±" + meta.params.growthClamp +
       "% with weight " + meta.params.growthWeight + ". Maturity is a log age curve from " + meta.params.maturityBase +
-      " to 1.00 over " + meta.params.maturityCapDays + " days. Chains add " + meta.params.chainsStep +
-      " per log2 step, capped at " + meta.params.chainsCap + " steps. Full text: METHOD.md in this dashboard.</p>" +
-      "<p>Validation: leave-one-out cross-validation and a forward backtest run Dec 1–2; the measured errors land here when they exist. " +
+      " to 1.00 over " + meta.params.maturityCapDays + " days. Chains are 1.00 on every row — the leave-one-out test dropped the chains factor. " +
+      "Size multiplies by (TVL / " + fmtMoney(meta.sizeTvlMedian) + ")^" + meta.sizeBeta.toFixed(2) + ", clamped to [0.8, 1.25]. Full text: METHOD.md in this dashboard.</p>" +
+      "<p>Validation (measured 2026-11-30): leave-one-out median |log error| " + meta.validation.loo_median_abs_log_err.toFixed(2) +
+      " (a typical miss of about 4.5×); forward backtest (2025-01-01 cut) " + meta.validation.forward_median_abs_log_err.toFixed(2) +
+      "; bootstrap: " + Math.round(meta.validation.bootstrap_top10_stable * 10) + " of the top 10 rows stable (target 7). " +
       "The multiples are an estimate from the current snapshot, not a prediction that a token will launch.</p>";
   }
 
@@ -184,7 +187,7 @@
       var base = m.category_median === null ? g : (m.comps_n * m.category_median + k * g) / (m.comps_n + k);
       var gf = 1 + (gw * Math.max(-gc, Math.min(gc, m.growth_pct || 0))) / 100;
       var cf = chOn ? m.chains_multiplier : 1;
-      var v = Math.round(r.tvl_usd * base * gf * m.maturity_multiplier * cf);
+      var v = Math.round(r.tvl_usd * base * gf * m.maturity_multiplier * cf * m.size_multiplier);
       return { slug: r.slug, name: r.name, oldRank: r.rank, value: v };
     });
     rescored.sort(function (a, b) { return b.value - a.value || (a.slug < b.slug ? -1 : 1); });

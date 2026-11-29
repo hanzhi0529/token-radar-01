@@ -1,0 +1,352 @@
+{
+  "snapshot_sha256": "42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393",
+  "as_of": "2026-11-14",
+  "comps_n": 128,
+  "median_age_days": 414,
+  "loo": {
+    "grid_best": {
+      "shrinkK": 5,
+      "growthWeight": 0.3,
+      "growthClamp": 30,
+      "chainsOn": false,
+      "med_abs_log_err": 1.6245,
+      "within2x": 0.2109,
+      "within5x": 0.5
+    },
+    "default_params_med_abs_log_err": 1.6849,
+    "baselines": {
+      "starter": {
+        "med_abs_log_err": 1.6127,
+        "within2x": 0.3047,
+        "within5x": 0.5
+      },
+      "globalMedian": {
+        "med_abs_log_err": 1.6233,
+        "within2x": 0.2813,
+        "within5x": 0.4844
+      },
+      "k0": {
+        "med_abs_log_err": 1.556,
+        "within2x": 0.2031,
+        "within5x": 0.5156
+      }
+    },
+    "beats_all_baselines": false,
+    "per_category_worst10": [
+      {
+        "category": "Prediction Market",
+        "n": 1,
+        "med_abs_log_err": 7.7176
+      },
+      {
+        "category": "Staking Pool",
+        "n": 2,
+        "med_abs_log_err": 4.8562
+      },
+      {
+        "category": "Collateral Management",
+        "n": 1,
+        "med_abs_log_err": 4.1365
+      },
+      {
+        "category": "Token Locker",
+        "n": 2,
+        "med_abs_log_err": 3.6999
+      },
+      {
+        "category": "Onchain Capital Allocator",
+        "n": 2,
+        "med_abs_log_err": 2.8147
+      },
+      {
+        "category": "Chain",
+        "n": 1,
+        "med_abs_log_err": 2.7182
+      },
+      {
+        "category": "Risk Curators",
+        "n": 1,
+        "med_abs_log_err": 2.7093
+      },
+      {
+        "category": "Liquidity Manager",
+        "n": 1,
+        "med_abs_log_err": 2.6523
+      },
+      {
+        "category": "Decentralized AI",
+        "n": 1,
+        "med_abs_log_err": 2.399
+      },
+      {
+        "category": "NFT Marketplace",
+        "n": 1,
+        "med_abs_log_err": 2.349
+      }
+    ],
+    "grid_top10": [
+      {
+        "k": 5,
+        "gw": 0.3,
+        "clamp": 30,
+        "chainsOn": false,
+        "med_abs_log_err": 1.6245,
+        "within2x": 0.2109
+      },
+      {
+        "k": 5,
+        "gw": 0.3,
+        "clamp": 50,
+        "chainsOn": false,
+        "med_abs_log_err": 1.6245,
+        "within2x": 0.2109
+      },
+      {
+        "k": 5,
+        "gw": 0.3,
+        "clamp": 100,
+        "chainsOn": false,
+        "med_abs_log_err": 1.6245,
+        "within2x": 0.2109
+      },
+      {
+        "k": 2,
+        "gw": 0.3,
+        "clamp": 30,
+        "chainsOn": false,
+        "med_abs_log_err": 1.6351,
+        "within2x": 0.2109
+      },
+      {
+        "k": 2,
+        "gw": 0.3,
+        "clamp": 50,
+        "chainsOn": false,
+        "med_abs_log_err": 1.6351,
+        "within2x": 0.2109
+      },
+      {
+        "k": 2,
+        "gw": 0.3,
+        "clamp": 100,
+        "chainsOn": false,
+        "med_abs_log_err": 1.6351,
+        "within2x": 0.2109
+      },
+      {
+        "k": 5,
+        "gw": 0.5,
+        "clamp": 30,
+        "chainsOn": false,
+        "med_abs_log_err": 1.6362,
+        "within2x": 0.2188
+      },
+      {
+        "k": 5,
+        "gw": 0.5,
+        "clamp": 50,
+        "chainsOn": false,
+        "med_abs_log_err": 1.6362,
+        "within2x": 0.2188
+      },
+      {
+        "k": 5,
+        "gw": 0.5,
+        "clamp": 100,
+        "chainsOn": false,
+        "med_abs_log_err": 1.6362,
+        "within2x": 0.2188
+      },
+      {
+        "k": 2,
+        "gw": 0.8,
+        "clamp": 30,
+        "chainsOn": false,
+        "med_abs_log_err": 1.6394,
+        "within2x": 0.2109
+      }
+    ]
+  },
+  "size_factor": {
+    "beta": -0.4155,
+    "r2": 0.1778,
+    "loo_med_abs_log_err_with": 1.5192,
+    "loo_med_abs_log_err_without": 1.6245,
+    "adopted": true
+  },
+  "forward_backtest": {
+    "2024-07-01": {
+      "train_n": 52,
+      "test_n": 43,
+      "med_abs_log_err": 1.4254,
+      "within2x": 0.2326,
+      "starter_med_abs_log_err": 1.6238
+    },
+    "2025-01-01": {
+      "train_n": 64,
+      "test_n": 31,
+      "med_abs_log_err": 1.3612,
+      "within2x": 0.2258,
+      "starter_med_abs_log_err": 1.6046
+    },
+    "2025-07-01": {
+      "train_n": 76,
+      "test_n": 19,
+      "med_abs_log_err": 1.7348,
+      "within2x": 0.2632,
+      "starter_med_abs_log_err": 1.6238
+    }
+  },
+  "bootstrap": {
+    "reps": 200,
+    "seed": 20261129,
+    "top10_stable_rows": 7,
+    "top10_stable_frac": 0.7,
+    "rows": [
+      {
+        "slug": "steakhouse-financial",
+        "stay_in_top10": 1,
+        "rank_p10": 1,
+        "rank_p50": 1,
+        "rank_p90": 1
+      },
+      {
+        "slug": "gauntlet",
+        "stay_in_top10": 1,
+        "rank_p10": 2,
+        "rank_p50": 2,
+        "rank_p90": 2
+      },
+      {
+        "slug": "nonce-capital",
+        "stay_in_top10": 0.985,
+        "rank_p10": 3,
+        "rank_p50": 4,
+        "rank_p90": 7
+      },
+      {
+        "slug": "veda",
+        "stay_in_top10": 0.995,
+        "rank_p10": 3,
+        "rank_p50": 4,
+        "rank_p90": 7
+      },
+      {
+        "slug": "rockawayx",
+        "stay_in_top10": 0.875,
+        "rank_p10": 4,
+        "rank_p50": 6,
+        "rank_p90": 11
+      },
+      {
+        "slug": "usdd",
+        "stay_in_top10": 0.99,
+        "rank_p10": 4,
+        "rank_p50": 5,
+        "rank_p90": 9
+      },
+      {
+        "slug": "hyperithm",
+        "stay_in_top10": 0.715,
+        "rank_p10": 6,
+        "rank_p50": 8,
+        "rank_p90": 14
+      },
+      {
+        "slug": "k3-capital",
+        "stay_in_top10": 0.66,
+        "rank_p10": 7,
+        "rank_p50": 9,
+        "rank_p90": 15
+      },
+      {
+        "slug": "clearstar",
+        "stay_in_top10": 0.545,
+        "rank_p10": 9,
+        "rank_p50": 10,
+        "rank_p90": 20
+      },
+      {
+        "slug": "hive-protocol",
+        "stay_in_top10": 0.43,
+        "rank_p10": 5,
+        "rank_p50": 11,
+        "rank_p90": 25
+      }
+    ]
+  },
+  "loo_size_grid_best": {
+    "shrinkK": 2,
+    "growthWeight": 0.8,
+    "growthClamp": 30,
+    "chainsOn": false,
+    "med_abs_log_err": 1.5033,
+    "within2x": 0.2031,
+    "within5x": 0.5234,
+    "beats_all_baselines": true
+  },
+  "noise_floor": {
+    "overall_log_ratio_sd": 1.9217,
+    "pooled_within_category_sd": 1.7728
+  },
+  "paired_bootstrap": {
+    "noSizeWinner": {
+      "medDiff": -0.0555,
+      "lo": -0.1181,
+      "hi": -0.0041,
+      "significant": true
+    },
+    "k0": {
+      "medDiff": -0.0921,
+      "lo": -0.1534,
+      "hi": -0.044,
+      "significant": true
+    },
+    "starter": {
+      "medDiff": 0.0126,
+      "lo": -0.1043,
+      "hi": 0.1449,
+      "significant": false
+    },
+    "globalMedian": {
+      "medDiff": -0.0295,
+      "lo": -0.1279,
+      "hi": 0.1201,
+      "significant": false
+    }
+  },
+  "forward_backtest_size": {
+    "2024-07-01": {
+      "trainN": 52,
+      "testN": 43,
+      "sizeOn": 1.4451,
+      "sizeOff": 1.5684,
+      "starter": 1.6238
+    },
+    "2025-01-01": {
+      "trainN": 64,
+      "testN": 31,
+      "sizeOn": 1.3026,
+      "sizeOff": 1.523,
+      "starter": 1.6046
+    },
+    "2025-07-01": {
+      "trainN": 76,
+      "testN": 19,
+      "sizeOn": 1.7258,
+      "sizeOff": 1.5027,
+      "starter": 1.6238
+    }
+  },
+  "size_wins_forward_cuts": 2,
+  "verdict": {
+    "adopt_size_factor": true,
+    "frozen_params": {
+      "shrinkK": 2,
+      "growthWeight": 0.8,
+      "growthClamp": 50,
+      "chainsOn": false,
+      "sizeFactor": true
+    }
+  }
+}

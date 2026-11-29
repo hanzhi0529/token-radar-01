@@ -1,0 +1,98 @@
+{
+  "frozen_params": {
+    "shrinkK": 2,
+    "growthWeight": 0.8,
+    "growthClamp": 50,
+    "maturityBase": 0.7,
+    "maturitySpan": 0.3,
+    "maturityCapDays": 1095,
+    "chainsStep": 0,
+    "chainsCap": 3
+  },
+  "reps": 200,
+  "seed": 20261129,
+  "top10_stable_rows": 6,
+  "top10_stable_frac": 0.6,
+  "rows": [
+    {
+      "slug": "steakhouse-financial",
+      "category": "Risk Curators",
+      "stay_in_top10": 1,
+      "rank_p10": 1,
+      "rank_p50": 1,
+      "rank_p90": 1
+    },
+    {
+      "slug": "gauntlet",
+      "category": "Risk Curators",
+      "stay_in_top10": 1,
+      "rank_p10": 2,
+      "rank_p50": 2,
+      "rank_p90": 2
+    },
+    {
+      "slug": "nonce-capital",
+      "category": "Risk Curators",
+      "stay_in_top10": 0.96,
+      "rank_p10": 3,
+      "rank_p50": 3,
+      "rank_p90": 9
+    },
+    {
+      "slug": "rockawayx",
+      "category": "Risk Curators",
+      "stay_in_top10": 0.755,
+      "rank_p10": 4,
+      "rank_p50": 5,
+      "rank_p90": 13
+    },
+    {
+      "slug": "hyperithm",
+      "category": "Risk Curators",
+      "stay_in_top10": 0.655,
+      "rank_p10": 5,
+      "rank_p50": 6,
+      "rank_p90": 19
+    },
+    {
+      "slug": "k3-capital",
+      "category": "Risk Curators",
+      "stay_in_top10": 0.645,
+      "rank_p10": 6,
+      "rank_p50": 8,
+      "rank_p90": 22
+    },
+    {
+      "slug": "hive-protocol",
+      "category": "Chain",
+      "stay_in_top10": 0.59,
+      "rank_p10": 3,
+      "rank_p50": 9,
+      "rank_p90": 32
+    },
+    {
+      "slug": "usdd",
+      "category": "CDP",
+      "stay_in_top10": 0.805,
+      "rank_p10": 4,
+      "rank_p50": 8,
+      "rank_p90": 12
+    },
+    {
+      "slug": "clearstar",
+      "category": "Risk Curators",
+      "stay_in_top10": 0.57,
+      "rank_p10": 8,
+      "rank_p50": 10,
+      "rank_p90": 29
+    },
+    {
+      "slug": "veda",
+      "category": "Onchain Capital Allocator",
+      "stay_in_top10": 0.73,
+      "rank_p10": 4,
+      "rank_p50": 8,
+      "rank_p90": 12
+    }
+  ]
+}
