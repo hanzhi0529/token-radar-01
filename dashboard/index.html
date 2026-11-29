@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — radar-2</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Token Launch Radar</h1>
+  <p class="sub">Which pre-token protocols are worth farming next, ranked by what their launch would be worth.</p>
+  <p class="meta" id="head-meta"></p>
+</header>
+
+<section id="summary" class="card">
+  <div class="stat"><span class="num" id="stat-coverage"></span><span class="lbl">watchlist covered</span></div>
+  <div class="stat"><span class="num" id="stat-rows"></span><span class="lbl">ranked protocols</span></div>
+  <div class="stat"><span class="num" id="stat-live"></span><span class="lbl">live tokens shown apart</span></div>
+  <div class="stat"><span class="num" id="stat-median"></span><span class="lbl">global median mcap / TVL</span></div>
+  <div class="stat"><span class="num" id="stat-loo"></span><span class="lbl">LOO-CV median error</span></div>
+</section>
+
+<section id="controls" class="card">
+  <input id="q" type="search" placeholder="Search name or slug" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="sort" aria-label="Sort">
+    <option value="rank">Sort: rank</option>
+    <option value="implied">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7-day growth</option>
+    <option value="age">Sort: age</option>
+  </select>
+  <label><input id="wl-only" type="checkbox"> Watchlist only</label>
+  <label><input id="early-only" type="checkbox"> Below-floor only</label>
+  <button id="show-live" type="button">Live tokens</button>
+  <button id="show-method" type="button">Method &amp; validation</button>
+</section>
+
+<main>
+  <section id="board-sec" class="card">
+    <h2>Board <span id="row-count"></span></h2>
+    <p class="note">Every row records no token. Implied value is this radar's own claim, fitted from the 128 live-token protocols in the same snapshot — never a prediction that a token will launch, or when.</p>
+    <div class="table-wrap">
+      <table id="board">
+        <thead><tr>
+          <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="r">TVL</th><th class="r">7d</th><th class="r">Age</th>
+          <th class="r">Multiple</th><th class="r">Implied value</th>
+        </tr></thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="detail-sec" class="card hidden">
+    <button id="detail-close" type="button">Back to board</button>
+    <div id="detail"></div>
+  </section>
+
+  <section id="live-sec" class="card hidden">
+    <h2>Live tokens — already trading, not ranked</h2>
+    <p class="note">These 24 protocols already trade. They are not on the board; they are the source of the multiples the board is fitted from. mcap / TVL is the ratio each multiple starts from.</p>
+    <div class="table-wrap">
+      <table id="live">
+        <thead><tr><th>Protocol</th><th>Category</th><th class="r">Market cap</th><th class="r">TVL</th><th class="r">mcap / TVL</th></tr></thead>
+        <tbody id="live-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="method-sec" class="card hidden">
+    <h2>Method &amp; validation</h2>
+    <div id="method-summary"></div>
+    <h3>Fitted multiples by category</h3>
+    <div class="table-wrap">
+      <table id="multiples">
+        <thead><tr><th>Category</th><th class="r">Live comps</th><th class="r">Category median</th><th class="r">Multiple used</th></tr></thead>
+        <tbody id="multiples-body"></tbody>
+      </table>
+    </div>
+    <h3>Model sandbox</h3>
+    <p class="note">Change the constants and watch the top 10 move. The sandbox recomputes every row from its own TVL and factors — the model is live code, not a static table.</p>
+    <label>Shrinkage k <input id="sb-k" type="number" value="5" min="0" max="20" step="1"></label>
+    <label>Growth weight <input id="sb-gw" type="number" value="0.5" min="0" max="1" step="0.1"></label>
+    <label>Growth clamp % <input id="sb-gc" type="number" value="50" min="10" max="100" step="10"></label>
+    <label>Chains on <input id="sb-ch" type="checkbox" checked></label>
+    <div id="sandbox-out"></div>
+    <p class="note">Full method, validation results and limits: METHOD.md in this dashboard. Validation runs Dec 1–2; the numbers land here when they are measured.</p>
+  </section>
+</main>
+
+<footer>
+  <p>This radar fits its multiples from the 128 live-token protocols in the same snapshot. One record carries mcap −1, a sentinel for an unmeasured cap, not a market cap — it is not counted as a comp. See METHOD.md.</p>
+  <p>Snapshot: DefiLlama protocols, as of <span id="foot-asof"></span>. Model radar-2. Built for the make.fun token-radar-01 bounty — make.fun/bounty/token-radar-01.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

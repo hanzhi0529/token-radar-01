@@ -1,0 +1,75 @@
+/* Token Launch Radar — radar-2. Deep green header, cream page, amber numbers. */
+:root {
+  --ink: #1d2b22;
+  --pine: #14352a;
+  --pine-2: #1e4d3a;
+  --cream: #f7f3e8;
+  --card: #fffdf6;
+  --amber: #b7791f;
+  --amber-soft: #f3e3bd;
+  --line: #ddd5bd;
+  --muted: #6b6f66;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 15px/1.55 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+header {
+  background: var(--pine);
+  color: #f2efe2;
+  padding: 28px 24px 20px;
+}
+header h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: 0.2px; }
+header .sub { margin: 0 0 8px; color: #cfd8cd; font-size: 16px; }
+header .meta { margin: 0; color: #9db3a4; font-size: 13px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 16px 24px;
+  padding: 16px 20px;
+}
+h2 { margin: 0 0 8px; font-size: 20px; color: var(--pine); }
+h3 { margin: 18px 0 6px; font-size: 16px; color: var(--pine); }
+#summary { display: flex; flex-wrap: wrap; gap: 12px; }
+.stat { flex: 1 1 140px; background: var(--amber-soft); border-radius: 8px; padding: 10px 14px; }
+.stat .num { display: block; font-size: 24px; font-weight: 700; color: var(--amber); }
+.stat .lbl { font-size: 12px; color: var(--muted); }
+#controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#controls input[type="search"], #controls select {
+  padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff;
+}
+#controls input[type="search"] { flex: 1 1 200px; }
+#controls button, #detail-close {
+  padding: 8px 14px; border: 1px solid var(--pine-2); border-radius: 6px;
+  background: var(--pine-2); color: #fff; font: inherit; cursor: pointer;
+}
+#controls button:hover, #detail-close:hover { background: var(--pine); }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { background: var(--pine); color: #eef2ea; position: sticky; top: 0; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:nth-child(even) { background: #faf6ea; }
+tbody tr:hover { background: var(--amber-soft); cursor: pointer; }
+tbody tr.top3 td:first-child { font-weight: 700; color: var(--amber); }
+.note { color: var(--muted); font-size: 13px; }
+.hidden { display: none; }
+#detail h2 { font-size: 24px; }
+#detail .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 20px; margin: 12px 0; }
+#detail .kv div b { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+#detail .breakdown { background: #f2ecdc; border-radius: 8px; padding: 12px 16px; font-family: ui-monospace, monospace; font-size: 13px; }
+#detail ol.farm { padding-left: 20px; }
+#detail ol.farm li { margin: 8px 0; }
+#method-sec label { display: inline-block; margin: 4px 14px 4px 0; }
+#method-sec input[type="number"] { width: 70px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; font: inherit; }
+footer { margin: 24px; color: var(--muted); font-size: 13px; }
+footer p { margin: 4px 0; }
+@media (max-width: 700px) {
+  .card { margin: 12px; padding: 12px; }
+  header { padding: 20px 16px 14px; }
+  header h1 { font-size: 24px; }
+}
