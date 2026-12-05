@@ -14,6 +14,7 @@ import {
   existsSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-board.ts";
 import {
   buildBoard,
@@ -110,7 +111,7 @@ function listFiles(dir: string): string[] {
 
 function main(): void {
   const args = parseArgs(process.argv.slice(2));
-  const repoRoot = resolve(".");
+  const repoRoot = fileURLToPath(new URL(".", import.meta.url));
   const outDir = resolve(args.output);
   mkdirSync(outDir, { recursive: true });
 
