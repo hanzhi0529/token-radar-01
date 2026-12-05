@@ -37,7 +37,7 @@ interface Args {
 function parseArgs(argv: string[]): Args {
   const args: Args = {
     input: "/input/snapshot.json",
-    output: process.env.MAKEFUN_OUTPUT_DIR || "out",
+    output: process.env.MAKEFUN_OUTPUT_DIR || "/output",
     allowNoScreenshots: false,
   };
   for (let i = 0; i < argv.length; i++) {
